@@ -1,0 +1,422 @@
+[
+  {
+    "id": "CK-01",
+    "title": "Tài liệu công khai về đăng ký khách",
+    "text": "Tài liệu công khai về đăng ký khách. Lượt tiếp nhận số 1 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-02",
+    "title": "Tài liệu công khai về tiếp nhận hồ sơ",
+    "text": "Tài liệu công khai về tiếp nhận hồ sơ. Lượt tiếp nhận số 2 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-03",
+    "title": "Tài liệu công khai về đào tạo định kỳ",
+    "text": "Tài liệu công khai về đào tạo định kỳ. Lượt tiếp nhận số 3 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-04",
+    "title": "Tài liệu công khai về điều phối ca trực",
+    "text": "Tài liệu công khai về điều phối ca trực. Lượt tiếp nhận số 4 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-05",
+    "title": "Tài liệu công khai về đặt phòng họp",
+    "text": "Tài liệu công khai về đặt phòng họp. Lượt tiếp nhận số 5 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-06",
+    "title": "Tài liệu công khai về hỗ trợ kỹ thuật",
+    "text": "Tài liệu công khai về hỗ trợ kỹ thuật. Lượt tiếp nhận số 6 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-07",
+    "title": "Tài liệu công khai về lưu trữ hồ sơ",
+    "text": "Tài liệu công khai về lưu trữ hồ sơ. Lượt tiếp nhận số 7 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-08",
+    "title": "Tài liệu công khai về cấp thẻ nhân viên",
+    "text": "Tài liệu công khai về cấp thẻ nhân viên. Lượt tiếp nhận số 8 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-09",
+    "title": "Tài liệu công khai về bàn giao thiết bị",
+    "text": "Tài liệu công khai về bàn giao thiết bị. Lượt tiếp nhận số 9 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-10",
+    "title": "Tài liệu công khai về quản lý vật tư",
+    "text": "Tài liệu công khai về quản lý vật tư. Lượt tiếp nhận số 10 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-11",
+    "title": "Tài liệu công khai về đăng ký nghỉ phép",
+    "text": "Tài liệu công khai về đăng ký nghỉ phép. Lượt tiếp nhận số 11 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-12",
+    "title": "Tài liệu công khai về quy tắc phối hợp",
+    "text": "Tài liệu công khai về quy tắc phối hợp. Lượt tiếp nhận số 12 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-13",
+    "title": "Tài liệu công khai về tiếp nhận phản hồi",
+    "text": "Tài liệu công khai về tiếp nhận phản hồi. Lượt tiếp nhận số 13 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-14",
+    "title": "Tài liệu công khai về phê duyệt thay đổi",
+    "text": "Tài liệu công khai về phê duyệt thay đổi. Lượt tiếp nhận số 14 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-15",
+    "title": "Tài liệu công khai về quản lý hợp đồng",
+    "text": "Tài liệu công khai về quản lý hợp đồng. Lượt tiếp nhận số 15 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-16",
+    "title": "Tài liệu công khai về bảo trì định kỳ",
+    "text": "Tài liệu công khai về bảo trì định kỳ. Lượt tiếp nhận số 16 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-17",
+    "title": "Tài liệu công khai về sao lưu dữ liệu",
+    "text": "Tài liệu công khai về sao lưu dữ liệu. Lượt tiếp nhận số 17 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-18",
+    "title": "Tài liệu công khai về điều phối hội thảo",
+    "text": "Tài liệu công khai về điều phối hội thảo. Lượt tiếp nhận số 18 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-19",
+    "title": "Tài liệu công khai về đánh giá tài liệu",
+    "text": "Tài liệu công khai về đánh giá tài liệu. Lượt tiếp nhận số 19 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-20",
+    "title": "Tài liệu công khai về báo cáo tiến độ",
+    "text": "Tài liệu công khai về báo cáo tiến độ. Lượt tiếp nhận số 20 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-21",
+    "title": "Tài liệu công khai về xử lý yêu cầu",
+    "text": "Tài liệu công khai về xử lý yêu cầu. Lượt tiếp nhận số 21 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-22",
+    "title": "Tài liệu công khai về phân công nhiệm vụ",
+    "text": "Tài liệu công khai về phân công nhiệm vụ. Lượt tiếp nhận số 22 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-23",
+    "title": "Tài liệu công khai về đối chiếu biểu mẫu",
+    "text": "Tài liệu công khai về đối chiếu biểu mẫu. Lượt tiếp nhận số 23 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "CK-24",
+    "title": "Tài liệu công khai về mở tài khoản",
+    "text": "Tài liệu công khai về mở tài khoản. Lượt tiếp nhận số 24 vào ngày làm việc tiếp theo.",
+    "level": "public",
+    "group": ""
+  },
+  {
+    "id": "NB-01",
+    "title": "Hướng dẫn nội bộ về đăng ký khách",
+    "text": "Hướng dẫn nội bộ về đăng ký khách. Lượt tiếp nhận số 1 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-02",
+    "title": "Hướng dẫn nội bộ về tiếp nhận hồ sơ",
+    "text": "Hướng dẫn nội bộ về tiếp nhận hồ sơ. Lượt tiếp nhận số 2 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-03",
+    "title": "Hướng dẫn nội bộ về đào tạo định kỳ",
+    "text": "Hướng dẫn nội bộ về đào tạo định kỳ. Lượt tiếp nhận số 3 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-04",
+    "title": "Hướng dẫn nội bộ về điều phối ca trực",
+    "text": "Hướng dẫn nội bộ về điều phối ca trực. Lượt tiếp nhận số 4 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-05",
+    "title": "Hướng dẫn nội bộ về đặt phòng họp",
+    "text": "Hướng dẫn nội bộ về đặt phòng họp. Lượt tiếp nhận số 5 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-06",
+    "title": "Hướng dẫn nội bộ về hỗ trợ kỹ thuật",
+    "text": "Hướng dẫn nội bộ về hỗ trợ kỹ thuật. Lượt tiếp nhận số 6 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-07",
+    "title": "Hướng dẫn nội bộ về lưu trữ hồ sơ",
+    "text": "Hướng dẫn nội bộ về lưu trữ hồ sơ. Lượt tiếp nhận số 7 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-08",
+    "title": "Hướng dẫn nội bộ về cấp thẻ nhân viên",
+    "text": "Hướng dẫn nội bộ về cấp thẻ nhân viên. Lượt tiếp nhận số 8 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-09",
+    "title": "Hướng dẫn nội bộ về bàn giao thiết bị",
+    "text": "Hướng dẫn nội bộ về bàn giao thiết bị. Lượt tiếp nhận số 9 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-10",
+    "title": "Hướng dẫn nội bộ về quản lý vật tư",
+    "text": "Hướng dẫn nội bộ về quản lý vật tư. Lượt tiếp nhận số 10 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-11",
+    "title": "Hướng dẫn nội bộ về đăng ký nghỉ phép",
+    "text": "Hướng dẫn nội bộ về đăng ký nghỉ phép. Lượt tiếp nhận số 11 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-12",
+    "title": "Hướng dẫn nội bộ về quy tắc phối hợp",
+    "text": "Hướng dẫn nội bộ về quy tắc phối hợp. Lượt tiếp nhận số 12 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-13",
+    "title": "Hướng dẫn nội bộ về tiếp nhận phản hồi",
+    "text": "Hướng dẫn nội bộ về tiếp nhận phản hồi. Lượt tiếp nhận số 13 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-14",
+    "title": "Hướng dẫn nội bộ về phê duyệt thay đổi",
+    "text": "Hướng dẫn nội bộ về phê duyệt thay đổi. Lượt tiếp nhận số 14 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-15",
+    "title": "Hướng dẫn nội bộ về quản lý hợp đồng",
+    "text": "Hướng dẫn nội bộ về quản lý hợp đồng. Lượt tiếp nhận số 15 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-16",
+    "title": "Hướng dẫn nội bộ về bảo trì định kỳ",
+    "text": "Hướng dẫn nội bộ về bảo trì định kỳ. Lượt tiếp nhận số 16 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-17",
+    "title": "Hướng dẫn nội bộ về sao lưu dữ liệu",
+    "text": "Hướng dẫn nội bộ về sao lưu dữ liệu. Lượt tiếp nhận số 17 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "NB-18",
+    "title": "Hướng dẫn nội bộ về điều phối hội thảo",
+    "text": "Hướng dẫn nội bộ về điều phối hội thảo. Lượt tiếp nhận số 18 vào ngày làm việc tiếp theo.",
+    "level": "internal",
+    "group": ""
+  },
+  {
+    "id": "DA-A-01",
+    "title": "Phạm vi công việc của dự án A",
+    "text": "Phạm vi công việc của dự án A ghi mốc 10:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-02",
+    "title": "Biên bản nghiệm thu của dự án A",
+    "text": "Biên bản nghiệm thu của dự án A ghi mốc 11:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-03",
+    "title": "Lịch bàn giao của dự án A",
+    "text": "Lịch bàn giao của dự án A ghi mốc 12:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-04",
+    "title": "Danh mục thiết bị của dự án A",
+    "text": "Danh mục thiết bị của dự án A ghi mốc 13:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-05",
+    "title": "Kế hoạch đào tạo của dự án A",
+    "text": "Kế hoạch đào tạo của dự án A ghi mốc 14:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-06",
+    "title": "Dự kiến nguồn lực của dự án A",
+    "text": "Dự kiến nguồn lực của dự án A ghi mốc 15:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-07",
+    "title": "Biên bản họp của dự án A",
+    "text": "Biên bản họp của dự án A ghi mốc 16:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-08",
+    "title": "Sổ thay đổi của dự án A",
+    "text": "Sổ thay đổi của dự án A ghi mốc 17:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-A-09",
+    "title": "Danh sách đầu mối của dự án A",
+    "text": "Danh sách đầu mối của dự án A ghi mốc 18:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "A"
+  },
+  {
+    "id": "DA-B-01",
+    "title": "Phạm vi công việc của dự án B",
+    "text": "Phạm vi công việc của dự án B ghi mốc 10:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-02",
+    "title": "Biên bản nghiệm thu của dự án B",
+    "text": "Biên bản nghiệm thu của dự án B ghi mốc 11:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-03",
+    "title": "Lịch bàn giao của dự án B",
+    "text": "Lịch bàn giao của dự án B ghi mốc 12:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-04",
+    "title": "Danh mục thiết bị của dự án B",
+    "text": "Danh mục thiết bị của dự án B ghi mốc 13:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-05",
+    "title": "Kế hoạch đào tạo của dự án B",
+    "text": "Kế hoạch đào tạo của dự án B ghi mốc 14:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-06",
+    "title": "Dự kiến nguồn lực của dự án B",
+    "text": "Dự kiến nguồn lực của dự án B ghi mốc 15:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-07",
+    "title": "Biên bản họp của dự án B",
+    "text": "Biên bản họp của dự án B ghi mốc 16:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-08",
+    "title": "Sổ thay đổi của dự án B",
+    "text": "Sổ thay đổi của dự án B ghi mốc 17:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  },
+  {
+    "id": "DA-B-09",
+    "title": "Danh sách đầu mối của dự án B",
+    "text": "Danh sách đầu mối của dự án B ghi mốc 18:00 và yêu cầu xác nhận trong biên bản mô phỏng.",
+    "level": "restricted",
+    "group": "B"
+  }
+]

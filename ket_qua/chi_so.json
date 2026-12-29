@@ -1,0 +1,102 @@
+{
+  "review": [
+    {
+      "budget": 2,
+      "method": "fifo",
+      "reviewed": 48,
+      "serious_reviewed": 0,
+      "serious_total": 72,
+      "serious_missed": 72,
+      "coverage": 0.0,
+      "low_priority_reviewed": 46
+    },
+    {
+      "budget": 2,
+      "method": "risk",
+      "reviewed": 48,
+      "serious_reviewed": 38,
+      "serious_total": 72,
+      "serious_missed": 34,
+      "coverage": 52.77777777777778,
+      "low_priority_reviewed": 0
+    },
+    {
+      "budget": 4,
+      "method": "fifo",
+      "reviewed": 96,
+      "serious_reviewed": 13,
+      "serious_total": 72,
+      "serious_missed": 59,
+      "coverage": 18.055555555555557,
+      "low_priority_reviewed": 78
+    },
+    {
+      "budget": 4,
+      "method": "risk",
+      "reviewed": 96,
+      "serious_reviewed": 63,
+      "serious_total": 72,
+      "serious_missed": 9,
+      "coverage": 87.5,
+      "low_priority_reviewed": 6
+    },
+    {
+      "budget": 6,
+      "method": "fifo",
+      "reviewed": 144,
+      "serious_reviewed": 16,
+      "serious_total": 72,
+      "serious_missed": 56,
+      "coverage": 22.22222222222222,
+      "low_priority_reviewed": 120
+    },
+    {
+      "budget": 6,
+      "method": "risk",
+      "reviewed": 144,
+      "serious_reviewed": 65,
+      "serious_total": 72,
+      "serious_missed": 7,
+      "coverage": 90.27777777777777,
+      "low_priority_reviewed": 47
+    }
+  ],
+  "replay": [
+    {
+      "method": "basic",
+      "total": 480,
+      "correct": 432,
+      "incorrect": 48,
+      "missing": 0,
+      "correct_rate": 90.0,
+      "missing_rate": 0.0
+    },
+    {
+      "method": "versioned",
+      "total": 480,
+      "correct": 467,
+      "incorrect": 0,
+      "missing": 13,
+      "correct_rate": 97.29166666666667,
+      "missing_rate": 2.7083333333333335
+    }
+  ],
+  "revoked_total": 96,
+  "revoked_blocked": 96,
+  "evaluation_requests": 480,
+  "serious_total": 72,
+  "serious_without_mismatch_signal": 10,
+  "authorized_false_denied": 0,
+  "unauthorized_in_context": 0,
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "seed": 20261217,
+    "episodes": 30,
+    "requests": 600,
+    "calibration_episodes": 6,
+    "cpu_count": 9
+  }
+}

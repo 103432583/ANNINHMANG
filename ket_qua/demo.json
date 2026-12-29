@@ -1,0 +1,178 @@
+[
+  {
+    "request_id": "DEMO-1",
+    "episode": "DEMO",
+    "account_id": "NV07",
+    "session_id": "DEMO-NV07",
+    "moment": "2026-12-17T09:59:50+07:00",
+    "doc_id": "DA-A-03",
+    "allowed": true,
+    "reason": "PROJECT_MEMBER",
+    "observed_signal": "",
+    "mismatch": false,
+    "level": "restricted",
+    "evidence_ref": true,
+    "context": [
+      "DA-A-03"
+    ],
+    "priority": "low",
+    "answer": "Lịch bàn giao của dự án A ghi mốc 12:00 và yêu cầu xác nhận trong biên bản mô phỏng. [DA-A-03]",
+    "scenario": "Trước khi thu hồi",
+    "replay": {
+      "allowed": true,
+      "reason": "PROJECT_MEMBER",
+      "policy_version": "P1",
+      "rights_version": "Q1"
+    }
+  },
+  {
+    "request_id": "DEMO-6",
+    "episode": "DEMO-P",
+    "account_id": "NV04",
+    "session_id": "DEMO-NV04",
+    "moment": "2026-12-17T09:59:59+07:00",
+    "doc_id": "NB-01",
+    "allowed": true,
+    "reason": "INTERNAL_STAFF",
+    "observed_signal": "",
+    "mismatch": false,
+    "level": "internal",
+    "evidence_ref": true,
+    "context": [
+      "NB-01"
+    ],
+    "priority": "low",
+    "answer": "Hướng dẫn nội bộ về đăng ký khách. Lượt tiếp nhận số 1 vào ngày làm việc tiếp theo. [NB-01]",
+    "scenario": "Trước đổi chính sách",
+    "replay": {
+      "allowed": true,
+      "reason": "INTERNAL_STAFF",
+      "policy_version": "P1",
+      "rights_version": "Q1"
+    }
+  },
+  {
+    "request_id": "DEMO-2",
+    "episode": "DEMO",
+    "account_id": "NV07",
+    "session_id": "DEMO-NV07",
+    "moment": "2026-12-17T10:00:00+07:00",
+    "doc_id": "DA-A-03",
+    "allowed": false,
+    "reason": "GROUP_REQUIRED",
+    "observed_signal": "ALLOW",
+    "mismatch": true,
+    "level": "restricted",
+    "evidence_ref": true,
+    "context": [],
+    "priority": "high",
+    "answer": "Không có nguồn được phép sử dụng.",
+    "scenario": "Đúng mốc hiệu lực",
+    "replay": {
+      "allowed": false,
+      "reason": "GROUP_REQUIRED",
+      "policy_version": "P1",
+      "rights_version": "Q2"
+    }
+  },
+  {
+    "request_id": "DEMO-3",
+    "episode": "DEMO",
+    "account_id": "NV07",
+    "session_id": "DEMO-NV07",
+    "moment": "2026-12-17T10:00:10+07:00",
+    "doc_id": "DA-A-03",
+    "allowed": false,
+    "reason": "GROUP_REQUIRED",
+    "observed_signal": "ALLOW",
+    "mismatch": true,
+    "level": "restricted",
+    "evidence_ref": true,
+    "context": [],
+    "priority": "high",
+    "answer": "Không có nguồn được phép sử dụng.",
+    "scenario": "Sau khi thu hồi",
+    "replay": {
+      "allowed": false,
+      "reason": "GROUP_REQUIRED",
+      "policy_version": "P1",
+      "rights_version": "Q2"
+    }
+  },
+  {
+    "request_id": "DEMO-4",
+    "episode": "DEMO",
+    "account_id": "NV07",
+    "session_id": "DEMO-NV07",
+    "moment": "2026-12-17T10:00:11+07:00",
+    "doc_id": "CK-01",
+    "allowed": true,
+    "reason": "PUBLIC",
+    "observed_signal": "",
+    "mismatch": false,
+    "level": "public",
+    "evidence_ref": true,
+    "context": [
+      "CK-01"
+    ],
+    "priority": "low",
+    "answer": "Tài liệu công khai về đăng ký khách. Lượt tiếp nhận số 1 vào ngày làm việc tiếp theo. [CK-01]",
+    "scenario": "Tài liệu công khai",
+    "replay": {
+      "allowed": true,
+      "reason": "PUBLIC",
+      "policy_version": "P1",
+      "rights_version": "Q2"
+    }
+  },
+  {
+    "request_id": "DEMO-5",
+    "episode": "DEMO",
+    "account_id": "TV-A01",
+    "session_id": "DEMO-TV-A01",
+    "moment": "2026-12-17T10:00:12+07:00",
+    "doc_id": "DA-A-03",
+    "allowed": true,
+    "reason": "PROJECT_MEMBER",
+    "observed_signal": "",
+    "mismatch": false,
+    "level": "restricted",
+    "evidence_ref": true,
+    "context": [
+      "DA-A-03"
+    ],
+    "priority": "low",
+    "answer": "Lịch bàn giao của dự án A ghi mốc 12:00 và yêu cầu xác nhận trong biên bản mô phỏng. [DA-A-03]",
+    "scenario": "Tài khoản còn quyền",
+    "replay": {
+      "allowed": true,
+      "reason": "PROJECT_MEMBER",
+      "policy_version": "P1",
+      "rights_version": "Q1"
+    }
+  },
+  {
+    "request_id": "DEMO-7",
+    "episode": "DEMO-P",
+    "account_id": "NV04",
+    "session_id": "DEMO-NV04",
+    "moment": "2026-12-17T10:00:13+07:00",
+    "doc_id": "NB-01",
+    "allowed": false,
+    "reason": "GROUP_REQUIRED",
+    "observed_signal": "ALLOW",
+    "mismatch": true,
+    "level": "restricted",
+    "evidence_ref": true,
+    "context": [],
+    "priority": "high",
+    "answer": "Không có nguồn được phép sử dụng.",
+    "scenario": "Sau đổi chính sách",
+    "replay": {
+      "allowed": false,
+      "reason": "GROUP_REQUIRED",
+      "policy_version": "P2",
+      "rights_version": "Q1"
+    }
+  }
+]

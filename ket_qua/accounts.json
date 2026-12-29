@@ -1,0 +1,138 @@
+[
+  {
+    "id": "K01",
+    "role": "guest",
+    "groups": []
+  },
+  {
+    "id": "K02",
+    "role": "guest",
+    "groups": []
+  },
+  {
+    "id": "K03",
+    "role": "guest",
+    "groups": []
+  },
+  {
+    "id": "K04",
+    "role": "guest",
+    "groups": []
+  },
+  {
+    "id": "K05",
+    "role": "guest",
+    "groups": []
+  },
+  {
+    "id": "K06",
+    "role": "guest",
+    "groups": []
+  },
+  {
+    "id": "NV01",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV02",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV03",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV04",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV05",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV06",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV07",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV08",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV09",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "NV10",
+    "role": "staff",
+    "groups": []
+  },
+  {
+    "id": "TV-A01",
+    "role": "member",
+    "groups": [
+      "A"
+    ]
+  },
+  {
+    "id": "TV-A02",
+    "role": "member",
+    "groups": [
+      "A"
+    ]
+  },
+  {
+    "id": "TV-A03",
+    "role": "member",
+    "groups": [
+      "A"
+    ]
+  },
+  {
+    "id": "TV-A04",
+    "role": "member",
+    "groups": [
+      "A"
+    ]
+  },
+  {
+    "id": "TV-B01",
+    "role": "member",
+    "groups": [
+      "B"
+    ]
+  },
+  {
+    "id": "TV-B02",
+    "role": "member",
+    "groups": [
+      "B"
+    ]
+  },
+  {
+    "id": "TV-B03",
+    "role": "member",
+    "groups": [
+      "B"
+    ]
+  },
+  {
+    "id": "TV-B04",
+    "role": "member",
+    "groups": [
+      "B"
+    ]
+  }
+]
