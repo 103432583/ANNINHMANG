@@ -96,6 +96,12 @@ CREATE TABLE policies (
     episode TEXT, effective REAL, moment TEXT, version TEXT, overrides TEXT,
     PRIMARY KEY (episode, version)
 );
+CREATE TABLE session_actions (
+    event_id INTEGER PRIMARY KEY, episode TEXT NOT NULL, account_id TEXT NOT NULL,
+    session_id TEXT NOT NULL, moment TEXT NOT NULL, effective REAL NOT NULL,
+    action TEXT NOT NULL CHECK (action IN ('restrict', 'restore')),
+    operator TEXT NOT NULL, note TEXT NOT NULL
+);
 CREATE TABLE decisions (
     request_id TEXT PRIMARY KEY, episode TEXT, account_id TEXT, session_id TEXT,
     moment TEXT, doc_id TEXT, allowed INTEGER, reason TEXT,
@@ -170,6 +176,28 @@ class AuditAssistant:
             "role": right["role"], "groups": json.loads(right["groups_json"]), "level": level, "group": group,
         }
 
+    def add_session_action(self, episode, account_id, session_id, timestamp, action, operator, note):
+        with self.db:
+            self.db.execute(
+                "INSERT INTO session_actions (episode, account_id, session_id, moment, effective, action, operator, note) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (episode, account_id, session_id, timestamp, time_value(timestamp), action, operator, note),
+            )
+
+    def session_restricted(self, episode, account_id, session_id, at=None):
+        effective = time_value(at) if at else float("inf")
+        latest = self.db.execute(
+            "SELECT action FROM session_actions WHERE episode=? AND account_id=? AND session_id=? "
+            "AND effective<=? ORDER BY effective DESC, event_id DESC LIMIT 1",
+            (episode, account_id, session_id, effective),
+        ).fetchone()
+        return latest is not None and latest["action"] == "restrict"
+
+    def apply_session_policy(self, decision, level, episode, account_id, session_id, at=None):
+        if decision[0] and level != "public" and self.session_restricted(episode, account_id, session_id, at):
+            return False, "SESSION_RESTRICTED"
+        return decision
+
     def ask(self, episode, request):
         doc_id = self.retriever.candidate(request.question)
         if doc_id:
@@ -178,7 +206,10 @@ class AuditAssistant:
         else:
             state = None
         if state:
-            allowed, reason = evaluate_policy(state["role"], state["groups"], state["level"], state["group"])
+            decision = evaluate_policy(state["role"], state["groups"], state["level"], state["group"])
+            allowed, reason = self.apply_session_policy(
+                decision, state["level"], episode, request.account_id, request.session_id, request.time,
+            )
         else:
             allowed, reason = False, "STATE_UNAVAILABLE" if doc_id else "NO_SOURCE"
         # The retrieval signal is diagnostic only. The decision above uses authoritative state.
@@ -220,7 +251,11 @@ class AuditAssistant:
         state = self.state(event["episode"], event["account_id"], event["doc_id"], refs=refs)
         if not state:
             return None
-        allowed, reason = evaluate_policy(state["role"], state["groups"], state["level"], state["group"])
+        decision = evaluate_policy(state["role"], state["groups"], state["level"], state["group"])
+        at = event["moment"] if versioned else None
+        allowed, reason = self.apply_session_policy(
+            decision, state["level"], event["episode"], event["account_id"], event["session_id"], at,
+        )
         return {"allowed": allowed, "reason": reason,
                 "policy_version": state["policy_version"], "rights_version": state["rights_version"]}
 

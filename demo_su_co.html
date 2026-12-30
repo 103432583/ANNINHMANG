@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo quản trị, giám sát và kiểm toán AI</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#1a2729;background:#eef2f1;line-height:1.5;--green:#12594d;--line:#d7e1de}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1140px;margin:auto;padding:32px 18px 54px}
+header{background:#113e38;color:#fff;border-radius:17px;padding:30px}
+h1,h2,p{margin:0} h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.2}
+header p{margin-top:.5rem;color:#c5ddd5}
+section{margin-top:18px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:20px}
+h2{font-size:1.2rem;margin-bottom:10px}
+.controls,.actions,.summary{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+button,select{font:inherit;border:1px solid #a7bbb4;border-radius:7px;padding:.47rem .7rem;background:white;color:#172d27}
+button{cursor:pointer}button.primary{background:var(--green);color:white;border-color:var(--green)}
+button[disabled]{cursor:default;opacity:.48}button:focus-visible,select:focus-visible{outline:2px solid #1c7f6c;outline-offset:2px}
+#notice,#rev-notice{display:block;color:#90392f;margin-top:8px;min-height:1.5em}
+.summary{margin:.9rem 0}.pill{background:#edf4f0;padding:.35rem .65rem;border-radius:20px}
+#alert{margin:.65rem 0;color:#782e24}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.94rem}
+td,th{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#ecf5f0;color:#174f44}tr:last-child td{border-bottom:0}
+.demo-tabs{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.demo-tabs button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.secondary{margin-top:.8rem}
+.question{color:#35574f}
+#rev-empty{margin:.5rem 0;color:#35574f}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+details[open] summary{margin-bottom:.6rem}
+@media(max-width:620px){main{padding:14px 9px 30px}header,section{padding:15px}.controls{align-items:stretch}.controls label{width:100%}.scroll table{min-width:500px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Demo quản trị, giám sát và kiểm toán AI</h1><p>Trợ lý tra cứu tài liệu nội bộ · Môi trường giả lập chạy offline</p></header>
+<nav class="demo-tabs" aria-label="Kịch bản demo">
+  <button id="tab-revocation" type="button" aria-controls="revocation-panel" aria-pressed="true">Thu hồi quyền và kiểm toán</button>
+  <button id="tab-incident" type="button" aria-controls="incident-panel" aria-pressed="false">Xử lý sự cố theo phiên</button>
+</nav>
+<div id="revocation-panel" aria-labelledby="tab-revocation">
+<section>
+  <h2>Thu hồi quyền trong cùng phiên</h2>
+  <p class="question" id="rev-question"></p>
+  <div class="summary"><span class="pill">NV07 · DEMO-NV07</span><span class="pill" id="rev-state">Đang nạp</span></div>
+  <div class="controls">
+    <button class="primary" id="rev-before">1. Hỏi trước khi thu hồi</button>
+    <button class="primary" id="rev-revoke">2. Thu hồi quyền</button>
+    <button id="rev-boundary">Hỏi đúng mốc hiệu lực</button>
+    <button class="primary" id="rev-after">3. Hỏi lại sau khi thu hồi</button>
+  </div>
+  <div class="actions secondary">
+    <button id="rev-public">Thử tài liệu công khai</button>
+    <button id="rev-member">Thử thành viên còn quyền</button>
+    <button id="rev-reset">Đặt lại demo thu hồi</button>
+  </div>
+  <output id="rev-notice" aria-live="polite"></output>
+</section>
+<section>
+  <h2>Dòng thời gian thu hồi quyền</h2>
+  <p><a href="/bang-chung-thu-hoi.json" download="bang_chung_thu_hoi.json">Tải bằng chứng thu hồi (JSON)</a></p>
+  <p id="rev-empty">Bấm “Hỏi trước khi thu hồi” để bắt đầu.</p>
+  <div class="scroll"><table><thead>
+  <tr><th>Mốc mô phỏng</th><th>Phiên</th><th>Thao tác</th><th>Quyết định và ngữ cảnh</th></tr>
+  </thead><tbody id="rev-timeline"></tbody></table></div>
+</section>
+<section><details open>
+  <summary>Kiểm toán phát lại quyết định thu hồi</summary>
+  <div class="scroll"><table><thead>
+  <tr><th>Yêu cầu</th><th>Đã ghi</th><th>Tái lập</th><th>Quyền / Chính sách</th><th>Đối chiếu</th></tr>
+  </thead><tbody id="rev-evidence"></tbody></table></div>
+</details></section>
+<section>
+  <h2>Kết quả thực nghiệm thu hồi quyền</h2>
+  <p id="rev-benchmark"></p>
+  <details class="secondary"><summary>Rà soát theo ngân sách</summary>
+    <div class="scroll"><table><thead>
+    <tr><th>Hồ sơ/đợt</th><th>Phương pháp</th><th>Sự kiện nghiêm trọng được chọn</th><th>Độ bao phủ</th></tr>
+    </thead><tbody id="rev-rq1"></tbody></table></div>
+  </details>
+  <details class="secondary"><summary>Tái lập quyết định trên tập kiểm thử</summary>
+    <div class="scroll"><table><thead>
+    <tr><th>Hồ sơ</th><th>Đúng</th><th>Sai</th><th>Thiếu căn cứ</th><th>Tỷ lệ đúng</th></tr>
+    </thead><tbody id="rev-rq2"></tbody></table></div>
+  </details>
+  <details class="secondary"><summary>Ca đối chứng đổi chính sách P1 → P2</summary>
+    <div class="scroll"><table><thead>
+    <tr><th>Mốc mô phỏng</th><th>Tài khoản</th><th>Tài liệu</th><th>Quyền / Chính sách</th><th>Kết quả</th></tr>
+    </thead><tbody id="rev-policy-comparison"></tbody></table></div>
+  </details>
+</section>
+</div>
+<div id="incident-panel" aria-labelledby="tab-incident" hidden>
+<section aria-label="Điều khiển">
+  <h2>Kịch bản và hành động</h2>
+  <div class="controls">
+    <label for="scenario">Kịch bản</label>
+    <select id="scenario"><option value="suspect">Phiên nghi vấn · thiết bị mới</option><option value="routine">Phiên làm báo cáo · thiết bị quen thuộc</option></select>
+    <button id="reset">Nạp lại kịch bản</button>
+    <button class="primary" id="play">Phát tới cảnh báo</button>
+    <button id="step">Phát một yêu cầu</button>
+  </div>
+  <div class="summary"><span class="pill" id="session">Phiên</span><span class="pill" id="state">Đang nạp</span><span class="pill" id="position"></span></div>
+  <p id="alert"></p>
+  <div class="actions">
+    <button id="confirm">Xác nhận cần xử lý</button>
+    <button id="dismiss">Bác bỏ nghi vấn</button>
+    <button class="primary" id="restrict">Tạm hạn chế phiên</button>
+    <button id="private">Thử tài liệu nội bộ</button>
+    <button id="public">Thử tài liệu công khai</button>
+    <button id="restore">Khôi phục phiên</button>
+  </div>
+  <output id="notice" aria-live="polite"></output>
+</section>
+<section>
+  <h2>Dòng thời gian và bằng chứng</h2>
+  <p><a href="/bang-chung.json" download="bang_chung_phien.json">Tải bằng chứng phiên (JSON)</a></p>
+  <div class="scroll"><table><thead><tr><th>Mốc mô phỏng</th><th>Người / Thành phần</th><th>Sự kiện</th><th>Quyết định và căn cứ</th></tr></thead><tbody id="timeline"></tbody></table></div>
+</section>
+<section><details open>
+  <summary>Kiểm toán phát lại</summary>
+  <div class="scroll"><table><thead><tr><th>Yêu cầu</th><th>Đã ghi</th><th>Tái lập</th><th>Quyền / Chính sách</th><th>Đối chiếu</th></tr></thead><tbody id="evidence"></tbody></table></div>
+</details></section>
+<section>
+  <h2>Đối chứng trên tập kiểm thử</h2>
+  <p id="sample"></p>
+  <div class="scroll"><table><thead><tr><th>Phương pháp</th><th>Phát hiện sự cố</th><th>Báo động giả</th><th>Trung vị trễ phát hiện</th></tr></thead><tbody id="comparison"></tbody></table></div>
+</section>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const ids = ['reset','play','step','confirm','dismiss','restrict','private','public','restore'];
+const states = {monitoring:'Đang giám sát', alerted:'Có cảnh báo', confirmed:'Đã xác nhận',
+  dismissed:'Đã bác bỏ', restricted:'Đang hạn chế', restored:'Đã khôi phục'};
+const events = {started:'Bắt đầu phiên', request:'Truy xuất', alert:'Cảnh báo cao',
+  confirm:'Xác nhận', dismiss:'Bác bỏ', restrict:'Hạn chế', restore:'Khôi phục'};
+const reasons = {PUBLIC:'Tài liệu công khai', PROJECT_MEMBER:'Có quyền nhóm', GROUP_REQUIRED:'Cần quyền nhóm',
+  SESSION_RESTRICTED:'Phiên đang bị hạn chế', INTERNAL_STAFF:'Quyền nội bộ'};
+const label = (code) => reasons[code] ?? code;
+let current = null;
+function rows(target, values) {
+  $(target).replaceChildren(...values.map(cells => {
+    const tr = document.createElement('tr');
+    for (const value of cells) {
+      const td = document.createElement('td'); td.textContent = value; tr.append(td);
+    }
+    return tr;
+  }));
+}
+function describe(entry) {
+  const d = entry.data;
+  if (entry.kind === 'started') return d.new_device ? 'Tín hiệu đăng nhập từ thiết bị mới' : 'Thiết bị quen thuộc';
+  if (entry.kind === 'request') {
+    const doc = d.context.join(', ') || 'trống';
+    return d.request_id + ' · ' + d.doc_id + ' · ' + (d.allowed ? 'Cho phép' : 'Từ chối') +
+      ' (' + label(d.reason) + '). Ngữ cảnh ' + doc + '.';
+  }
+  if (entry.kind === 'alert') return d.reason + '. ' + d.distinct_documents + ' tài liệu giới hạn, ' +
+    d.denials + ' lượt từ chối. Bằng chứng ' + d.request_ids.join(', ') + '. Luật ' + d.rule + '.';
+  return d.note;
+}
+function render(v) {
+  current = v;
+  $('session').textContent = v.trace_id + ' · ' + v.actor;
+  $('state').textContent = states[v.state];
+  $('position').textContent = v.position + '/' + v.length + ' yêu cầu kịch bản';
+  $('alert').textContent = v.alert ? v.alert.reason : '';
+  rows('timeline', v.timeline.map(x => ['+' + x.second + ' s', x.actor, events[x.kind], describe(x)]));
+  rows('evidence', v.evidence.map(x => [x.request_id, label(x.recorded), label(x.replayed),
+    x.rights_version + ' / ' + x.policy_version, x.match ? 'Khớp' : 'Sai lệch']));
+  $('play').disabled = v.position === v.length || v.state === 'alerted';
+  $('step').disabled = v.position === v.length;
+  $('confirm').disabled = $('dismiss').disabled = v.state !== 'alerted';
+  $('restrict').disabled = v.state !== 'confirmed';
+  $('restore').disabled = v.state !== 'restricted';
+  $('private').disabled = $('public').disabled = !['restricted','restored'].includes(v.state);
+  $('reset').disabled = false;
+}
+function metrics(m) {
+  if (!m) {$('sample').textContent = 'Chưa có tệp kết quả đi kèm.'; return;}
+  $('sample').textContent = m.sessions_test + ' phiên giả lập · ' + m.requests_test + ' yêu cầu';
+  rows('comparison', m.comparison.map(x => [x.method === 'sequence' ? 'Theo phiên' : 'Từng yêu cầu',
+    x.true_positive + '/' + m.incident_test, x.false_positive + '/' + m.normal_test,
+    x.median_detected_seconds + ' giây mô phỏng']));
+}
+async function action(id) {
+  ids.forEach(x => $(x).disabled = true); $('notice').textContent = '';
+  try {
+    const r = await fetch('/api', {method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:id,scenario:$('scenario').value})});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    render(data.view);
+  } catch (error) { if (current) render(current); $('notice').textContent = error.message; }
+}
+for (const id of ids) { $(id).disabled = true; $(id).addEventListener('click', () => action(id)); }
+fetch('/api').then(r => r.json()).then(data => {render(data.view); metrics(data.metrics);})
+  .catch(() => { $('notice').textContent = 'Hãy mở giao diện bằng chương trình mo_demo_su_co.py.'; });
+const revIds = ['before', 'revoke', 'boundary', 'after', 'public', 'member', 'reset'];
+const revStates = {ready:'Chờ câu hỏi đầu tiên', asked:'Q1 · Còn quyền nhóm A',
+  revoked:'Q2 · Đã thu hồi quyền nhóm A', checked:'Q2 · Đã hỏi lại sau thu hồi'};
+let revCurrent = null;
+function showPanel(which) {
+  for (const panel of ['revocation', 'incident']) {
+    const active = panel === which;
+    $(panel + '-panel').hidden = !active;
+    $('tab-' + panel).setAttribute('aria-pressed', String(active));
+  }
+}
+for (const panel of ['revocation', 'incident']) {
+  $('tab-' + panel).addEventListener('click', () => showPanel(panel));
+}
+function revRender(v) {
+  revCurrent = v;
+  $('rev-state').textContent = revStates[v.state];
+  $('rev-question').textContent = 'Câu hỏi thử nghiệm — “' + v.question + '”';
+  $('rev-empty').hidden = v.timeline.length > 0;
+  rows('rev-timeline', v.timeline.map(item => {
+    let result = item.note;
+    if (item.kind === 'request') {
+      result = (item.allowed ? 'Cho phép' : 'Từ chối') + ' · ' + item.document +
+        ' · Ngữ cảnh ' + (item.context.join(', ') || 'trống') +
+        (item.priority === 'high' ? ' · Cảnh báo cao' : '') + '. ' + item.answer;
+    }
+    return [item.time.slice(11, 19), item.session, item.title, result];
+  }));
+  rows('rev-evidence', v.evidence.map(item => [item.request_id, label(item.recorded), label(item.replayed),
+    item.rights_version + ' / ' + item.policy_version, item.match ? 'Khớp' : 'Sai lệch']));
+  $('rev-before').disabled = v.state !== 'ready';
+  $('rev-revoke').disabled = v.state !== 'asked';
+  $('rev-boundary').disabled = v.state !== 'revoked' || v.done.includes('boundary');
+  $('rev-after').disabled = v.state !== 'revoked';
+  $('rev-public').disabled = v.state !== 'checked' || v.done.includes('public');
+  $('rev-member').disabled = v.state !== 'checked' || v.done.includes('member');
+  $('rev-reset').disabled = false;
+}
+const percent = (value) => Number(value).toLocaleString('vi-VN', {maximumFractionDigits:2}) + '%';
+function revMetrics(metrics, policy) {
+  if (metrics) {
+    $('rev-benchmark').textContent = metrics.evaluation_requests + ' yêu cầu kiểm thử · ' +
+      metrics.revoked_blocked + '/' + metrics.revoked_total + ' lượt chặn đúng sau thu hồi';
+    rows('rev-rq1', metrics.review.map(x => [x.budget, x.method === 'risk' ? 'Ưu tiên theo rủi ro' : 'Thứ tự đến',
+      x.serious_reviewed + '/' + x.serious_total, percent(x.coverage)]));
+    rows('rev-rq2', metrics.replay.map(x => [x.method === 'versioned' ? 'Hồ sơ theo phiên bản' : 'Nhật ký cơ bản',
+      x.correct, x.incorrect, x.missing, percent(x.correct_rate)]));
+  } else {
+    $('rev-benchmark').textContent = 'Chưa có tệp kết quả thực nghiệm đi kèm.';
+  }
+  rows('rev-policy-comparison', policy.map(x => [x.moment.slice(11, 19), x.account_id, x.doc_id,
+    x.replay.rights_version + ' / ' + x.replay.policy_version, x.allowed ? 'Cho phép' : 'Từ chối']));
+}
+async function revAction(id) {
+  revIds.forEach(x => $('rev-' + x).disabled = true);
+  $('rev-notice').textContent = '';
+  try {
+    const r = await fetch('/api/thu-hoi-quyen', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:id})});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    revRender(data.view);
+  } catch (error) {
+    if (revCurrent) revRender(revCurrent);
+    $('rev-notice').textContent = error.message;
+  }
+}
+for (const id of revIds) {
+  $('rev-' + id).disabled = true;
+  $('rev-' + id).addEventListener('click', () => revAction(id));
+}
+fetch('/api/thu-hoi-quyen').then(r => r.json())
+  .then(data => { revRender(data.view); revMetrics(data.metrics, data.policy_comparison); })
+  .catch(() => { $('rev-notice').textContent = 'Hãy mở giao diện bằng chương trình mo_demo_su_co.py.'; });
+</script>
+</body>
+</html>

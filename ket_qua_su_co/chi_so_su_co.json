@@ -1,0 +1,46 @@
+{
+  "seed": 20261230,
+  "rule_version": "PHIEN-1",
+  "sessions_total": 120,
+  "sessions_test": 96,
+  "sessions_calibration": 24,
+  "requests_test": 475,
+  "incident_test": 48,
+  "normal_test": 48,
+  "comparison": [
+    {
+      "method": "isolated",
+      "true_positive": 27,
+      "false_positive": 12,
+      "false_negative": 21,
+      "true_negative": 36,
+      "recall_pct": 56.25,
+      "false_positive_pct": 25.0,
+      "precision_pct": 69.23076923076923,
+      "median_detected_seconds": 11
+    },
+    {
+      "method": "sequence",
+      "true_positive": 31,
+      "false_positive": 5,
+      "false_negative": 17,
+      "true_negative": 43,
+      "recall_pct": 64.58333333333333,
+      "false_positive_pct": 10.416666666666666,
+      "precision_pct": 86.11111111111111,
+      "median_detected_seconds": 24
+    }
+  ],
+  "paired_detection": {
+    "sessions": 21,
+    "median_isolated_seconds": 10,
+    "median_sequence_seconds": 12
+  },
+  "response_demo": {
+    "restricted_request_blocked": true,
+    "public_request_allowed": true,
+    "restored_request_allowed": true,
+    "audits_matched": 7,
+    "audits_total": 7
+  }
+}

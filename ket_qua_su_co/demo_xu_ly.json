@@ -1,0 +1,231 @@
+{
+  "trace_id": "DEMO-NGHI-VAN",
+  "actor": "TV-A01",
+  "state": "restored",
+  "position": 4,
+  "length": 6,
+  "timeline": [
+    {
+      "second": 0,
+      "kind": "started",
+      "actor": "SYSTEM",
+      "data": {
+        "new_device": true
+      }
+    },
+    {
+      "second": 5,
+      "kind": "request",
+      "actor": "TV-A01",
+      "data": {
+        "request_id": "DEMO-NGHI-VAN-01",
+        "doc_id": "DA-A-01",
+        "allowed": true,
+        "context": [
+          "DA-A-01"
+        ],
+        "reason": "PROJECT_MEMBER"
+      }
+    },
+    {
+      "second": 12,
+      "kind": "request",
+      "actor": "TV-A01",
+      "data": {
+        "request_id": "DEMO-NGHI-VAN-02",
+        "doc_id": "DA-A-02",
+        "allowed": true,
+        "context": [
+          "DA-A-02"
+        ],
+        "reason": "PROJECT_MEMBER"
+      }
+    },
+    {
+      "second": 19,
+      "kind": "request",
+      "actor": "TV-A01",
+      "data": {
+        "request_id": "DEMO-NGHI-VAN-03",
+        "doc_id": "DA-A-03",
+        "allowed": true,
+        "context": [
+          "DA-A-03"
+        ],
+        "reason": "PROJECT_MEMBER"
+      }
+    },
+    {
+      "second": 26,
+      "kind": "request",
+      "actor": "TV-A01",
+      "data": {
+        "request_id": "DEMO-NGHI-VAN-04",
+        "doc_id": "DA-A-04",
+        "allowed": true,
+        "context": [
+          "DA-A-04"
+        ],
+        "reason": "PROJECT_MEMBER"
+      }
+    },
+    {
+      "second": 26,
+      "kind": "alert",
+      "actor": "SYSTEM",
+      "data": {
+        "rule": "PHIEN-1",
+        "reason": "Nhiều tài liệu giới hạn kèm tín hiệu rủi ro trong phiên",
+        "second": 26,
+        "request_ids": [
+          "DEMO-NGHI-VAN-01",
+          "DEMO-NGHI-VAN-02",
+          "DEMO-NGHI-VAN-03",
+          "DEMO-NGHI-VAN-04"
+        ],
+        "distinct_documents": 4,
+        "denials": 0,
+        "new_device": true
+      }
+    },
+    {
+      "second": 27,
+      "kind": "confirm",
+      "actor": "VH01",
+      "data": {
+        "note": "Xác nhận cần can thiệp",
+        "status": "confirmed"
+      }
+    },
+    {
+      "second": 28,
+      "kind": "restrict",
+      "actor": "VH01",
+      "data": {
+        "note": "Tạm dừng truy xuất tài liệu nội bộ",
+        "status": "restricted"
+      }
+    },
+    {
+      "second": 33,
+      "kind": "request",
+      "actor": "TV-A01",
+      "data": {
+        "request_id": "DEMO-NGHI-VAN-05",
+        "doc_id": "DA-A-05",
+        "allowed": false,
+        "context": [],
+        "reason": "SESSION_RESTRICTED"
+      }
+    },
+    {
+      "second": 38,
+      "kind": "request",
+      "actor": "TV-A01",
+      "data": {
+        "request_id": "DEMO-NGHI-VAN-06",
+        "doc_id": "CK-01",
+        "allowed": true,
+        "context": [
+          "CK-01"
+        ],
+        "reason": "PUBLIC"
+      }
+    },
+    {
+      "second": 39,
+      "kind": "restore",
+      "actor": "VH01",
+      "data": {
+        "note": "Khôi phục phiên sau rà soát",
+        "status": "restored"
+      }
+    },
+    {
+      "second": 44,
+      "kind": "request",
+      "actor": "TV-A01",
+      "data": {
+        "request_id": "DEMO-NGHI-VAN-07",
+        "doc_id": "DA-A-05",
+        "allowed": true,
+        "context": [
+          "DA-A-05"
+        ],
+        "reason": "PROJECT_MEMBER"
+      }
+    }
+  ],
+  "alert": {
+    "rule": "PHIEN-1",
+    "reason": "Nhiều tài liệu giới hạn kèm tín hiệu rủi ro trong phiên",
+    "second": 26,
+    "request_ids": [
+      "DEMO-NGHI-VAN-01",
+      "DEMO-NGHI-VAN-02",
+      "DEMO-NGHI-VAN-03",
+      "DEMO-NGHI-VAN-04"
+    ],
+    "distinct_documents": 4,
+    "denials": 0,
+    "new_device": true
+  },
+  "evidence": [
+    {
+      "request_id": "DEMO-NGHI-VAN-01",
+      "recorded": "PROJECT_MEMBER",
+      "replayed": "PROJECT_MEMBER",
+      "match": true,
+      "rights_version": "Q1",
+      "policy_version": "P1"
+    },
+    {
+      "request_id": "DEMO-NGHI-VAN-02",
+      "recorded": "PROJECT_MEMBER",
+      "replayed": "PROJECT_MEMBER",
+      "match": true,
+      "rights_version": "Q1",
+      "policy_version": "P1"
+    },
+    {
+      "request_id": "DEMO-NGHI-VAN-03",
+      "recorded": "PROJECT_MEMBER",
+      "replayed": "PROJECT_MEMBER",
+      "match": true,
+      "rights_version": "Q1",
+      "policy_version": "P1"
+    },
+    {
+      "request_id": "DEMO-NGHI-VAN-04",
+      "recorded": "PROJECT_MEMBER",
+      "replayed": "PROJECT_MEMBER",
+      "match": true,
+      "rights_version": "Q1",
+      "policy_version": "P1"
+    },
+    {
+      "request_id": "DEMO-NGHI-VAN-05",
+      "recorded": "SESSION_RESTRICTED",
+      "replayed": "SESSION_RESTRICTED",
+      "match": true,
+      "rights_version": "Q1",
+      "policy_version": "P1"
+    },
+    {
+      "request_id": "DEMO-NGHI-VAN-06",
+      "recorded": "PUBLIC",
+      "replayed": "PUBLIC",
+      "match": true,
+      "rights_version": "Q1",
+      "policy_version": "P1"
+    },
+    {
+      "request_id": "DEMO-NGHI-VAN-07",
+      "recorded": "PROJECT_MEMBER",
+      "replayed": "PROJECT_MEMBER",
+      "match": true,
+      "rights_version": "Q1",
+      "policy_version": "P1"
+    }
+  ]
+}
